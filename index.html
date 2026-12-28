@@ -201,12 +201,12 @@
       </div>
     </header>
 
-    <!-- Storage Mode Info Strip -->
-    <div id="storage-mode-strip" class="bg-amber-50 border-b border-amber-200/80 text-amber-900 text-xs">
+    <!-- Security Info Strip -->
+    <div id="storage-mode-strip" class="bg-emerald-50 border-b border-emerald-200/90 text-emerald-900 text-xs">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <i data-lucide="database" class="w-3.5 h-3.5 shrink-0"></i>
-          <span id="storage-mode-text"><strong>Mod Pratonton Tempatan:</strong> Masukkan konfigurasi <code>FIREBASE_CONFIG</code> dalam kod untuk mengaktifkan simpanan awan <strong>Firebase Firestore</strong>.</span>
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-700 shrink-0"></i>
+          <span id="storage-mode-text"><strong>Portal Rasmi SRITI Al-Mustaqim:</strong> Data dihantar terus ke pelayan selamat sekolah dan dilindungi PDPA.</span>
         </div>
         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-[11px]">
           <i data-lucide="lock" class="w-3 h-3"></i>
@@ -541,7 +541,7 @@
           <form id="admin-login-form" class="space-y-4">
             <div>
               <label for="admin-email" class="block text-sm font-semibold text-slate-700 mb-1.5">E-mel Pentadbir</label>
-              <input id="admin-email" type="email" required value="admin@sritialmustaqim.edu.my"
+              <input id="admin-email" type="email" required autocomplete="username" placeholder="Masukkan e-mel pentadbir sekolah"
                 class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600" />
             </div>
             <div>
@@ -555,14 +555,7 @@
             </button>
           </form>
 
-          <div id="admin-demo-hint" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600 space-y-1">
-            <div class="font-semibold text-slate-800 flex items-center gap-1.5">
-              <i data-lucide="info" class="w-3.5 h-3.5 text-forest-700"></i>
-              Akses Ujian (Mod Tempatan):
-            </div>
-            <div>E-mel: <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">admin@sritialmustaqim.edu.my</code></div>
-            <div>Kata Laluan: <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">sriti2027</code></div>
-          </div>
+
         </div>
 
         <!-- Admin Dashboard Content (Authenticated) -->
@@ -658,12 +651,9 @@
               </table>
             </div>
 
-            <!-- Demo Data Footer Utility -->
+            <!-- Table Footer Count -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-500">
               <span id="table-count-label">Menunjukkan 0 rekod</span>
-              <button id="btn-clear-demo" type="button" class="text-slate-500 hover:text-rose-600 font-medium underline underline-offset-4 hidden">
-                Padam Data Contoh Demo
-              </button>
             </div>
           </div>
         </div>
@@ -781,7 +771,7 @@
       ];
 
       // =========================================================
-      // 2. KONFIGURASI FIREBASE (Gantikan nilai di bawah bila sedia)
+      // 2. KONFIGURASI FIREBASE PRODUKSI (SRITI AL-MUSTAQIM)
       // =========================================================
       const FIREBASE_CONFIG = {
         apiKey: "AIzaSyDz1HhUONOFNgFHQ_0cYGwReodRlaryVKY",
@@ -793,163 +783,59 @@
       };
       const FIRESTORE_COLLECTION = "borang_komitmen";
 
-      let firebaseEnabled = false;
       let fbAuth = null;
       let fbDb = null;
 
-      (function initFirebaseIfConfigured() {
-        const hasRealKey = FIREBASE_CONFIG.apiKey &&
-          FIREBASE_CONFIG.apiKey.indexOf("MASUKKAN_") === -1 &&
-          FIREBASE_CONFIG.projectId &&
-          FIREBASE_CONFIG.projectId.indexOf("MASUKKAN_") === -1;
-
-        if (hasRealKey && typeof window.firebase !== 'undefined') {
+      (function initFirebase() {
+        if (typeof window.firebase !== 'undefined') {
           try {
             if (!firebase.apps.length) {
               firebase.initializeApp(FIREBASE_CONFIG);
             }
             fbAuth = firebase.auth();
             fbDb = firebase.firestore();
-            firebaseEnabled = true;
           } catch (err) {
-            firebaseEnabled = false;
+            fbAuth = null;
+            fbDb = null;
           }
         }
       })();
 
-      const STORAGE_KEY = 'sriti_borang_komitmen_v5';
-      const DEMO_ADMIN = {
-        email: 'admin@sritialmustaqim.edu.my',
-        pass: 'sriti2027'
-      };
-
-      const DEMO_SEED = [
-        {
-          id: 'demo-1',
-          refNo: 'SRITI-2026-1001',
-          isDemo: true,
-          createdAt: '2026-12-23T09:15:00+08:00',
-          studentName: 'AHMAD DANISH BIN MOHD FAIZAL',
-          studentIc: '180101-10-0001',
-          studentClass: '2 AL-FARABI',
-          parentName: 'MOHD FAIZAL BIN HARUN',
-          parentIc: '880512-10-0001',
-          parentPhone: '012-0000001',
-          parentRelation: 'BAPA',
-          parentAddress: 'NO 12, JALAN SELASIH 3, TAMAN SELASIH, 68100 BATU CAVES, SELANGOR',
-          agreedForms: ['akujanji_yuran', 'akujanji_akhlak', 'kebenaran_aktiviti', 'pelepasan_transit', 'akuan_kesihatan'],
-          activityConsent: 'MEMBENARKAN',
-          hasChronicIllness: 'TIDAK ADA',
-          illnessDetails: '',
-          healthConditions: {},
-          allergyDetails: '',
-          emergencyTreatmentConsent: 'BERSETUJU',
-          pdpaAgreed: true,
-          witnessName: '',
-          witnessPhone: ''
-        },
-        {
-          id: 'demo-2',
-          refNo: 'SRITI-2026-1002',
-          isDemo: true,
-          createdAt: '2026-12-23T11:40:00+08:00',
-          studentName: 'NUR AISYAH BINTI ABDUL RAHMAN',
-          studentIc: '160514-14-0002',
-          studentClass: '4 BUKHARI',
-          parentName: 'SITI AMINAH BINTI ZAKARIA',
-          parentIc: '890820-14-0002',
-          parentPhone: '019-0000002',
-          parentRelation: 'IBU',
-          parentAddress: 'NO 24, JALAN GOMBAK PERMAI 5, 68100 BATU CAVES, SELANGOR',
-          agreedForms: ['akujanji_yuran', 'akujanji_akhlak', 'kebenaran_aktiviti', 'pelepasan_transit', 'akuan_kesihatan'],
-          activityConsent: 'MEMBENARKAN',
-          hasChronicIllness: 'ADA',
-          illnessDetails: 'ASMA RINGAN (PERLU INHALER)',
-          healthConditions: { asthma: true },
-          allergyDetails: '',
-          emergencyTreatmentConsent: 'BERSETUJU',
-          pdpaAgreed: true,
-          witnessName: '',
-          witnessPhone: ''
-        }
-      ];
-
       const StorageAdapter = {
-        loadLocal: function () {
-          try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(DEMO_SEED));
-              return DEMO_SEED.slice();
-            }
-            const parsed = JSON.parse(raw);
-            return Array.isArray(parsed) ? parsed : [];
-          } catch (e) {
-            return DEMO_SEED.slice();
-          }
-        },
-        saveLocal: function (records) {
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-            return true;
-          } catch (e) {
-            return false;
+        ensureReady: function () {
+          if (!fbDb) {
+            throw new Error('Sambungan pelayan Firebase tidak tersedia.');
           }
         },
         loadAllAsync: async function () {
-          if (firebaseEnabled && fbDb) {
-            const snap = await fbDb.collection(FIRESTORE_COLLECTION)
-              .orderBy('createdAt', 'desc')
-              .get();
-            return snap.docs.map(function (doc) {
-              const data = doc.data() || {};
-              return Object.assign({ id: doc.id }, data);
-            });
-          }
-          return this.loadLocal();
+          this.ensureReady();
+          const snap = await fbDb.collection(FIRESTORE_COLLECTION)
+            .orderBy('createdAt', 'desc')
+            .get();
+          return snap.docs.map(function (doc) {
+            const data = doc.data() || {};
+            return Object.assign({ id: doc.id }, data);
+          });
         },
         addRecordAsync: async function (record) {
-          if (firebaseEnabled && fbDb) {
-            const payload = Object.assign({}, record, {
-              serverCreatedAt: firebase.firestore.FieldValue.serverTimestamp()
-            });
-            delete payload.id;
-            const docRef = await fbDb.collection(FIRESTORE_COLLECTION).add(payload);
-            return Object.assign({}, record, { id: docRef.id });
-          }
-          const list = this.loadLocal();
-          list.unshift(record);
-          this.saveLocal(list);
-          return record;
+          this.ensureReady();
+          const payload = Object.assign({}, record, {
+            serverCreatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          delete payload.id;
+          const docRef = await fbDb.collection(FIRESTORE_COLLECTION).add(payload);
+          return Object.assign({}, record, { id: docRef.id });
         },
         updateRecordAsync: async function (id, patch) {
-          if (firebaseEnabled && fbDb) {
-            await fbDb.collection(FIRESTORE_COLLECTION).doc(id).update(patch);
-            const found = state.records.find(function (r) { return r.id === id; });
-            return found ? Object.assign({}, found, patch) : null;
-          }
-          const list = this.loadLocal();
-          const idx = list.findIndex(function (r) { return r.id === id; });
-          if (idx !== -1) {
-            list[idx] = Object.assign({}, list[idx], patch);
-            this.saveLocal(list);
-            return list[idx];
-          }
-          return null;
+          this.ensureReady();
+          await fbDb.collection(FIRESTORE_COLLECTION).doc(id).update(patch);
+          const found = state.records.find(function (r) { return r.id === id; });
+          return found ? Object.assign({}, found, patch) : null;
         },
         deleteRecordAsync: async function (id) {
-          if (firebaseEnabled && fbDb) {
-            await fbDb.collection(FIRESTORE_COLLECTION).doc(id).delete();
-            return state.records.filter(function (r) { return r.id !== id; });
-          }
-          const list = this.loadLocal().filter(function (r) { return r.id !== id; });
-          this.saveLocal(list);
-          return list;
-        },
-        clearDemoLocal: function () {
-          const list = this.loadLocal().filter(function (r) { return !r.isDemo; });
-          this.saveLocal(list);
-          return list;
+          this.ensureReady();
+          await fbDb.collection(FIRESTORE_COLLECTION).doc(id).delete();
+          return state.records.filter(function (r) { return r.id !== id; });
         }
       };
 
@@ -975,7 +861,7 @@
         searchQuery: '',
         classFilter: '',
         parentPreviewDoc: 'all',
-        records: firebaseEnabled ? [] : StorageAdapter.loadLocal()
+        records: []
       };
 
       // =========================================================
@@ -2202,9 +2088,6 @@
         loginBox.classList.add('hidden');
         dash.classList.remove('hidden');
 
-        if (!firebaseEnabled) {
-          state.records = StorageAdapter.loadLocal();
-        }
         renderAdminTableAndKPIs();
       }
 
@@ -2228,9 +2111,7 @@
             return '<option value="' + esc(c) + '"' + (c === prevVal ? ' selected' : '') + '>' + esc(c) + '</option>';
           }).join('');
 
-        // Clear demo button visibility
-        const hasDemo = state.records.some(function (r) { return r.isDemo; });
-        document.getElementById('btn-clear-demo').classList.toggle('hidden', !hasDemo);
+
 
         // Render Table
         const filtered = getFilteredRecords();
@@ -2243,7 +2124,7 @@
           tbody.innerHTML = filtered.map(function (r) {
             const dispStudentIc = state.maskIc ? maskIC(r.studentIc) : r.studentIc;
             const dispParentIc = state.maskIc ? maskIC(r.parentIc) : r.parentIc;
-            const demoTag = r.isDemo ? '<span class="ml-1.5 inline-block px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">DEMO</span>' : '';
+            const demoTag = '';
             return `
               <tr class="hover:bg-slate-50/80 transition">
                 <td class="py-3 px-3.5 align-top whitespace-nowrap">
@@ -2645,7 +2526,6 @@
         const newRecord = {
           id: 'rec-' + Date.now(),
           refNo: generateRefNo(),
-          isDemo: false,
           createdAt: new Date().toISOString(),
           studentName: state.draft.studentName,
           studentIc: state.draft.studentIc,
@@ -2672,9 +2552,6 @@
         submitBtn.classList.add('opacity-70', 'cursor-wait');
         try {
           const savedRecord = await StorageAdapter.addRecordAsync(newRecord);
-          if (!firebaseEnabled) {
-            state.records = StorageAdapter.loadLocal();
-          }
           state.lastSubmission = savedRecord;
 
           document.getElementById('receipt-ref').textContent = savedRecord.refNo;
@@ -2684,7 +2561,7 @@
           document.getElementById('parent-a4-preview-wrapper').classList.add('hidden');
 
           setParentStep(3);
-          showToast(firebaseEnabled ? 'Borang berjaya dihantar ke pelayan selamat sekolah!' : 'Borang komitmen berjaya dihantar dan disimpan!');
+          showToast('Borang berjaya dihantar ke pelayan selamat sekolah!');
         } catch (err) {
           errBox.textContent = 'Penghantaran gagal. Sila semak sambungan internet anda dan cuba semula.';
           errBox.classList.remove('hidden');
@@ -2734,49 +2611,41 @@
         setParentStep(1);
       });
 
-      // Admin Login & Controls (Firebase Auth Live / Local Demo Fallback)
+      // Admin Login & Controls (Firebase Auth Produksi Sahaja)
       document.getElementById('admin-login-form').addEventListener('submit', async function (e) {
         e.preventDefault();
         const email = document.getElementById('admin-email').value.trim().toLowerCase();
         const pass = document.getElementById('admin-password').value;
         const errEl = document.getElementById('err-admin-login');
 
-        if (firebaseEnabled && fbAuth) {
-          try {
-            await fbAuth.signInWithEmailAndPassword(email, pass);
-            state.adminLoggedIn = true;
-            errEl.classList.add('hidden');
-            document.getElementById('admin-password').value = '';
-            renderAdminView();
-            await refreshAdminRecords();
-            showToast('Berjaya log masuk ke Panel Admin (Firebase Live).');
-          } catch (err) {
-            errEl.textContent = 'Log masuk gagal. Sila semak e-mel dan kata laluan pentadbir Firebase anda.';
-            errEl.classList.remove('hidden');
-          }
+        if (!fbAuth) {
+          errEl.textContent = 'Tiada sambungan ke pelayan Firebase. Sila semak sambungan internet dan muat semula halaman.';
+          errEl.classList.remove('hidden');
           return;
         }
 
-        if (email === DEMO_ADMIN.email && pass === DEMO_ADMIN.pass) {
+        try {
+          await fbAuth.signInWithEmailAndPassword(email, pass);
           state.adminLoggedIn = true;
           errEl.classList.add('hidden');
           document.getElementById('admin-password').value = '';
           renderAdminView();
+          await refreshAdminRecords();
           showToast('Berjaya log masuk ke Panel Admin.');
-        } else {
-          errEl.textContent = 'E-mel atau kata laluan tidak sah. Guna akses ujian yang dipaparkan di bawah.';
+        } catch (err) {
+          errEl.textContent = 'Log masuk gagal. Sila semak e-mel dan kata laluan pentadbir sekolah anda.';
           errEl.classList.remove('hidden');
         }
       });
 
       document.getElementById('btn-admin-logout').addEventListener('click', async function () {
-        if (firebaseEnabled && fbAuth) {
+        if (fbAuth) {
           try { await fbAuth.signOut(); } catch (e) {}
-          state.records = [];
         }
+        state.records = [];
         state.adminLoggedIn = false;
         renderAdminView();
-        showToast('Anda telah log keluar.');
+        showToast('Anda telah log keluar dengan selamat.');
       });
 
       document.getElementById('btn-admin-refresh').addEventListener('click', async function () {
@@ -2809,11 +2678,7 @@
         exportToCSV(getFilteredRecords());
       });
 
-      document.getElementById('btn-clear-demo').addEventListener('click', function () {
-        state.records = StorageAdapter.clearDemoLocal();
-        renderAdminView();
-        showToast('Data contoh demo telah dikosongkan.');
-      });
+
 
       // Delegated Table Actions
       document.getElementById('admin-table-body').addEventListener('click', function (e) {
@@ -2828,30 +2693,16 @@
         }
       });
 
-      // Update Storage Mode Strip if Firebase Live is active
-      if (firebaseEnabled) {
-        const strip = document.getElementById('storage-mode-strip');
-        const stripText = document.getElementById('storage-mode-text');
-        const demoHint = document.getElementById('admin-demo-hint');
-        const emailInput = document.getElementById('admin-email');
-        if (strip) {
-          strip.className = 'bg-emerald-50 border-b border-emerald-200 text-emerald-900 text-xs';
-        }
-        if (stripText) {
-          stripText.innerHTML = '<strong>Mod Firebase Live Aktif:</strong> Data ibu bapa dihantar terus ke pangkalan data selamat SRITI Al-Mustaqim.';
-        }
-        if (demoHint) demoHint.classList.add('hidden');
-        if (emailInput) emailInput.value = '';
-
-        if (fbAuth) {
-          fbAuth.onAuthStateChanged(function (user) {
-            state.adminLoggedIn = !!user;
-            if (state.activeView === 'admin') {
-              renderAdminView();
-              if (user) refreshAdminRecords();
-            }
-          });
-        }
+      // Firebase Auth State Listener (Produksi)
+      if (fbAuth) {
+        fbAuth.onAuthStateChanged(function (user) {
+          state.adminLoggedIn = !!user;
+          if (!user) state.records = [];
+          if (state.activeView === 'admin') {
+            renderAdminView();
+            if (user) refreshAdminRecords();
+          }
+        });
       }
 
       // Initialize Icons
