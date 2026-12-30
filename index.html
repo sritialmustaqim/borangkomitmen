@@ -731,8 +731,8 @@
           shortLabel: 'Pelepasan Tanggungjawab (Transit)',
           refCode: 'SRITI/S024/04/01C/(02)',
           title: 'PERAKUAN PELEPASAN TANGGUNGJAWAB',
-          subtitle: '(DIISI OLEH MURID)',
-          declarationText: 'Saya dengan ini mengesahkan Perakuan Pelepasan Tanggungjawab (Transit) di atas bagi pihak murid dan sebagai saksi (Ibu Bapa/Penjaga).'
+          subtitle: '(DIISI OLEH IBU BAPA / PENJAGA)',
+          declarationText: 'Saya dengan ini mengesahkan persetujuan Perakuan Pelepasan Tanggungjawab (Transit) di atas bagi pihak anak jagaan saya.'
         },
         {
           id: 'akuan_kesihatan',
@@ -1420,24 +1420,26 @@
               <!-- Title -->
               <div class="text-center mt-6 mb-7">
                 <div class="text-[14pt] font-bold uppercase tracking-wide">PERAKUAN PELEPASAN TANGGUNGJAWAB</div>
-                <div class="a4-doc-sub italic mt-1">(DIISI OLEH MURID)</div>
+                <div class="a4-doc-sub italic mt-1">(DIISI OLEH IBU BAPA / PENJAGA)</div>
               </div>
 
               <!-- Body -->
               <div class="space-y-5 text-[11.5pt] leading-relaxed text-justify">
                 <div class="font-bold uppercase">BAHAWASANYA,</div>
                 <p>
-                  Saya, <span class="font-bold uppercase border-b border-dotted border-black px-2">${esc(rec.studentName)}</span>
-                  (No.Mykid : <span class="font-bold border-b border-dotted border-black px-2">${esc(rec.studentIc)}</span>)
-                  akan berada di tempat transit yang telah ditetapkan oleh pihak sekolah.
+                  Saya, <span class="font-bold uppercase border-b border-dotted border-black px-2">${esc(rec.parentName)}</span>
+                  (No. K/P : <span class="font-bold border-b border-dotted border-black px-2">${esc(rec.parentIc)}</span>),
+                  ${esc(rec.parentRelation)} kepada murid <span class="font-bold uppercase border-b border-dotted border-black px-2">${esc(rec.studentName)}</span>
+                  (No. MyKid : <span class="font-bold border-b border-dotted border-black px-2">${esc(rec.studentIc)}</span>),
+                  memperakui perkara berikut:
                 </p>
 
                 <p>
-                  DENGAN INI, saya akan bertanggungjawab kepada semua perkara yang akan berlaku kepada diri saya sewaktu tempoh menunggu ibu bapa/penjaga saya di tempat menunggu selain daripada premis sekolah.
+                  Saya dengan ini bersetuju untuk memastikan anak jagaan saya menunggu di tempat yang telah ditetapkan oleh pihak sekolah serta tidak akan meninggalkan lokasi tersebut sebelum saya sampai tanpa mendapatkan kebenaran guru yang bertugas terlebih dahulu.
                 </p>
 
                 <p>
-                  Jika sekiranya di dalam waktu tersebut, saya mengalami apa-apa kecederaan atau hilang upaya atau mati atau kerosakan harta samada disebabkan oleh kecuaian saya sendiri atau tidak, saya tidak akan mengambil apa-apa tindakan undang-undang, perbicaraan, tuntutan dan segala tindakan seumpamanya yang akan terjadi dalam tempoh waktu tersebut.
+                  Saya juga bersetuju untuk hadir mengambil anak jagaan saya pada masa yang ditetapkan oleh pihak sekolah.
                 </p>
               </div>
 
@@ -1948,14 +1950,14 @@
               <div class="bg-forest-50/70 border border-forest-200/70 rounded-xl p-4 space-y-2.5 leading-relaxed text-slate-800">
                 <div class="font-bold text-forest-900 uppercase text-xs">BAHAWASANYA,</div>
                 <p>
-                  Saya, <strong class="text-forest-900 uppercase">${esc(d.studentName)}</strong> (No. MyKid: <strong class="font-mono text-forest-900">${esc(d.studentIc)}</strong>) akan berada di tempat transit yang telah ditetapkan oleh pihak sekolah.
+                  Saya, <strong class="text-forest-900 uppercase">${esc(d.parentName)}</strong> (No. K/P: <strong class="font-mono text-forest-900">${esc(d.parentIc)}</strong>), ${esc(d.parentRelation)} kepada murid <strong class="text-forest-900 uppercase">${esc(d.studentName)}</strong> (No. MyKid: <strong class="font-mono text-forest-900">${esc(d.studentIc)}</strong>), memperakui perkara berikut:
                 </p>
               </div>
               <p class="leading-relaxed">
-                <strong>DENGAN INI</strong>, saya akan bertanggungjawab kepada semua perkara yang akan berlaku kepada diri saya sewaktu tempoh menunggu ibu bapa/penjaga saya di tempat menunggu selain daripada premis sekolah.
+                Saya dengan ini bersetuju untuk memastikan anak jagaan saya menunggu di tempat yang telah ditetapkan oleh pihak sekolah serta tidak akan meninggalkan lokasi tersebut sebelum saya sampai tanpa mendapatkan kebenaran guru yang bertugas terlebih dahulu.
               </p>
               <p class="leading-relaxed">
-                Jika sekiranya di dalam waktu tersebut, saya mengalami apa-apa kecederaan atau hilang upaya atau mati atau kerosakan harta samada disebabkan oleh kecuaian saya sendiri atau tidak, saya tidak akan mengambil apa-apa tindakan undang-undang, perbicaraan, tuntutan dan segala tindakan seumpamanya yang akan terjadi dalam tempoh waktu tersebut.
+                Saya juga bersetuju untuk hadir mengambil anak jagaan saya pada masa yang ditetapkan oleh pihak sekolah.
               </p>
             `;
           } else if (form.id === 'akuan_kesihatan') {
